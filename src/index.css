@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-navy: #07101f;
+  --color-navy-light: #0d1b2e;
+  --color-navy-lighter: #112240;
+  --color-purple: #503D81;
+  --color-purple-dark: #3d2f65;
+  --color-pink: #F56C81;
+  --color-pink-dark: #d9556a;
+  --color-teal: #00c8d7;
+  --color-off-white: #e8e0f5;
+  --color-muted: #9ba5b6;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-card-bg: rgba(255, 255, 255, 0.04);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-navy text-white font-sans antialiased;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-8 md:px-12 lg:px-16;
+  }
+  
+  .section-label {
+    @apply text-[0.75rem] font-semibold tracking-[0.15em] uppercase text-pink mb-3;
+  }
+  
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-white;
+  }
+  
+  .section-subtitle {
+    @apply text-base text-muted mt-4 max-w-xl leading-relaxed;
+  }
+  
+  .btn {
+    @apply inline-flex items-center gap-2 px-7 py-3 rounded-md text-[0.9rem] font-semibold cursor-pointer transition-all duration-250 border-none;
+  }
+  
+  .btn-primary {
+    @apply bg-purple text-white hover:bg-pink hover:-translate-y-[1px];
+  }
+  
+  .btn-outline {
+    @apply bg-transparent text-white border-[1.5px] border-white/35 hover:bg-purple/20 hover:border-purple hover:-translate-y-[1px];
+  }
+}
